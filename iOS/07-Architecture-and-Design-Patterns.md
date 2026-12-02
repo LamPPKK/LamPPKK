@@ -22,6 +22,19 @@ Design patterns are proven reusable solutions to common software design problems
   - **Pros:** Convenient global access (`URLSession.shared`, `UserDefaults.standard`, `NotificationCenter.default`); avoids repeated setup overhead.
   - **Cons:** Introduces global shared state and hidden dependencies, makes **Unit Testing / Mocking difficult**, retains memory for the entire app lifetime, and risks **race conditions** if mutated across threads without synchronization.
 
+- **Delegation Pattern:**
+  - **3 Components:**
+    1. **Delegating object:** Holds a `weak var delegate` property to prevent retain cycles.
+    2. **Delegate `protocol`:** Defines the callback methods the delegate may or must implement.
+    3. **Delegate object:** Conforms to the protocol and handles delegated events.
+  - **When to Use:** 1-to-1 communication, breaking up large classes, or building generic reusable UI components (`UITableViewDelegate`).
+  - **Pros & Cons:** Enforces strong compile-time contracts and loose coupling; can add boilerplate or become awkward if chained across many layers.
+
+- **Observer Pattern:**
+  - **Definition:** 1-to-many publish/subscribe pattern where multiple observers react to state or event changes without tight coupling to the broadcaster.
+  - **iOS Implementations:** `NotificationCenter`, KVO (`NSKeyValueObservation`), Combine (`@Published` / `Publisher`), and RxSwift (`Observable`).
+  - **Pros & Cons:** Decouples unrelated components across the app; harder to trace control flow/debug, and requires careful observer/subscription cleanup to avoid memory leaks or stale callbacks.
+
 ## 7.2. iOS Architecture Patterns
 
 ### 1. MVC (Model - View - Controller)

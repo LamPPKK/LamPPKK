@@ -40,7 +40,7 @@ GCD is Apple's low-level C API for managing concurrent operations via **FIFO Dis
 - **Synchronization Primitives in GCD:**
   - **`DispatchGroup`:** Aggregates multiple async tasks (even across different queues) and notifies when all finish.
     - Call `group.enter()` before each async task and `group.leave()` upon completion (**`enter` and `leave` counts must match strictly**, or the app crashes/hangs).
-    - Use `group.notify(queue: .main) { ... }` for non-blocking completion, or `group.wait()` / `group.wait(timeout:)` to block *(never call `wait()` on the Main Thread)*.
+    - Use `group.notify(queue: .main) { ... }` for non-blocking completion, or `group.wait()` / `group.wait(timeout:)` / `group.wait(wallTimeout:)` to block *(never call `wait()` on the Main Thread)*. Note that `timeout:` uses monotonic `DispatchTime` (pauses while the device sleeps), whereas `wallTimeout:` uses wall-clock `DispatchWallTime`.
   - **`DispatchWorkItem`:** Wraps a block of work into an object supporting `workItem.cancel()` *(cancels automatically before execution starts; once running, check `workItem.isCancelled` manually)* and `workItem.notify(queue:)`.
   - **`DispatchBarrier` (`flags: .barrier`):** Submitted to a **Custom Concurrent Queue** (never a Global Queue), a barrier waits for prior reads to finish, executes **exclusively (serially)**, and then lets subsequent concurrent tasks resume—ideal for **Multiple Readers / Single Writer** thread safety.
   - **`DispatchSemaphore`:** Caps concurrent access to a resource at $N$ threads. Initialize `DispatchSemaphore(value: N)`, call `semaphore.wait()` before entering, and `semaphore.signal()` when finished.
@@ -55,6 +55,8 @@ GCD is Apple's low-level C API for managing concurrent operations via **FIFO Dis
 
 ## 6.3. Operation & OperationQueue
 - **`Operation`:** An object-oriented abstraction built atop GCD. You never instantiate `Operation` directly; instead use **`BlockOperation`** or **subclass `Operation`** (overriding `main()`).
+  - Multiple execution blocks added to a single `BlockOperation` execute **concurrently** on a global queue.
+  - Calling `operation.start()` directly executes **synchronously on the current thread** (never call it directly on the Main Thread—enqueue on an `OperationQueue` instead).
 - **4 Read-Only State Properties:**
   1. `isReady`: Ready to run (all dependencies satisfied).
   2. `isExecuting`: Currently running.
@@ -75,6 +77,11 @@ GCD is Apple's low-level C API for managing concurrent operations via **FIFO Dis
 - **`Task`:** Creates an asynchronous unit of execution with built-in cooperative cancellation (`task.cancel()`, `Task.isCancelled`) and priority propagation (`TaskPriority`).
 - **`TaskGroup` (`withTaskGroup` / `withThrowingTaskGroup`):** Runs a dynamic number of child tasks concurrently, collects results, and enforces **Structured Concurrency** (automatically canceling child tasks if the parent cancels or throws).
 - **`Actor`:** A **Reference Type** providing **state isolation**—only one task may access an actor's mutable state at a time (external callers must `await` across isolation boundaries), eliminating **Data Races** at compile time. (`@MainActor` is a global actor guaranteeing execution on the Main Thread for UI updates).
+
+- **Coordinating Multiple Asynchronous Tasks Simultaneously (Quick Reference):**
+  - **GCD:** `DispatchGroup` (`enter()`/`leave()` + `notify(queue:)`) or `DispatchWorkItem` (`notify(queue:)`).
+  - **`OperationQueue`:** `Operation` dependencies (`opB.addDependency(opA)`).
+  - **Swift Concurrency:** `async let` (for a fixed, known set of tasks) or `withTaskGroup` / `withThrowingTaskGroup` (for a dynamic number of tasks).
 
 ---
 

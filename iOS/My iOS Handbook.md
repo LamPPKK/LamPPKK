@@ -21,7 +21,7 @@
   - 2.3. Deep Dive into Initialization
   - 2.4. Properties, Subscripts, KeyPaths & Property Wrappers
   - 2.5. Functions, Closures & Higher-Order Functions
-  - 2.6. Protocols, Tuples & Generics
+  - 2.6. Protocols, Tuples, Dictionaries & Generics
   - 2.7. Access Control Levels
 - **[3. Memory Management (ARC & Retain Cycles)](./03-ARC-and-Memory-Management.md)**
   - 3.1. What is ARC? ARC vs. Non-ARC (MRC)
@@ -34,6 +34,7 @@
   - 4.4. Views, Frame vs. Bounds, Auto Layout, UIStackView & Custom Views
   - 4.5. UITableView & UICollectionView (Basics & Advanced)
   - 4.6. Animation & Core Graphics
+  - 4.7. Core Apple Frameworks: Foundation, UIKit & SwiftUI
 - **[5. Data Persistence & iOS File System](./05-Persistence-and-File-System.md)**
   - 5.1. iOS App Sandbox Directory Structure
   - 5.2. CRUD & Storage Options (DBMS) on iOS
@@ -50,7 +51,7 @@
 - **[8. Networking, Security, RxSwift, Debugging & Unit Testing](./08-Networking-RxSwift-Debug-UnitTest.md)**
   - 8.1. Networking, JSON Parsing (`Codable`) & Token Security
   - 8.2. Reactive Programming with RxSwift
-  - 8.3. Push Notifications, Maps & Git (`merge` vs. `rebase`)
+  - 8.3. Push Notifications, Location, Maps, Media & Git
   - 8.4. Debugging & Unit Testing in Xcode
 
 ### Part II: Practical Exercises, Live Coding & Algorithms
@@ -77,3 +78,9 @@
 ---
 
 > Diagram assets referenced across chapters are stored in [`./images/`](./images/).
+
+---
+
+## Original Reference Links
+
+- [MVP with Swift (TechOver)](https://magz.techover.io/2020/06/19/mvp-with-swift/)

@@ -112,7 +112,7 @@
   3. **Closure expressions:** Unnamed inline closures with lightweight syntax (`$0`, `$1`, trailing closure syntax) that can capture surrounding values.
 - **Non-escaping vs. `@escaping` Closures:**
   - **Non-escaping (default):** Executed synchronously before the receiving function returns and then released. Does not require explicit `self.`.
-  - **`@escaping`:** Can **outlive the function scope**—for example, stored in a property or invoked asynchronously after a network call or `DispatchQueue.async` finishes. Requires explicit `self.` (or `[weak self]`) inside the closure to avoid accidental retain cycles.
+  - **`@escaping`:** Can **outlive the function scope**—for example, stored in a property or invoked asynchronously after a network call or `DispatchQueue.async` finishes. Requires explicit `self.` (or `[weak self]`) inside the closure to avoid accidental retain cycles *(note: since Swift 5.3 / SE-0269, explicit `self.` is no longer required for value types or when `self` is already explicitly listed in the capture list)*.
 - **Higher-Order Functions:** Functions that take other functions/closures as arguments or return a function/closure:
   - `sorted(by:)`: Returns a new sorted array according to the closure comparator (whereas `sort(by:)` mutates in place).
   - `filter(_:)`: Returns an array containing only elements that satisfy a boolean predicate.
@@ -126,7 +126,7 @@
   - `[[1, 2], [3, 4]].flatMap { $0 }` -> `[1, 2, 3, 4]` *(flattens 2D array to 1D)*
   - `[1, nil, 2, nil, 3].compactMap { $0 }` -> `[1, 2, 3]` *(removes `nil` values)*
 
-## 2.6. Protocols, Tuples & Generics
+## 2.6. Protocols, Tuples, Dictionaries & Generics
 
 - **Protocol:**
   - Defines a blueprint of methods, properties, and requirements that a `class`, `struct`, or `enum` adopts (*conforms to*).
@@ -135,7 +135,8 @@
   - **Protocol Extensions & Optional Requirements:** Provide **default implementations** or add new helper methods to all conforming types. This enables pure-Swift **optional protocol methods** without requiring `@objc optional`.
   - **`associatedtype`:** Declares a placeholder type in a protocol whose concrete type is specified by each conforming type.
   - **Applications:** Delegation pattern, Protocol-Oriented Programming, Swift Standard Library (`Equatable`, `Comparable`, `Hashable`, `Codable`), and existential/opaque types (`any Protocol`, `some Protocol`).
-- **Tuple:** Groups multiple values (possibly of different types) into a single compound value using parentheses `()`, often used to return multiple values from a function. Can be named `(code: 200, message: "OK")` or unnamed `(200, "OK")`. Tuples cannot conform to protocols or declare methods.
+- **Tuple:** Groups multiple values (possibly of different types) into a single compound value using parentheses `()`, often used to return multiple values from a function. Can be named `(code: 200, message: "OK")` or unnamed `(200, "OK")`, and can store closures. Elements of a `var` tuple **are mutable** (elements of a `let` tuple are not). Tuples cannot declare methods or conform to custom protocols, though Swift synthesizes `==`/`<` comparisons for tuples up to arity 6 (when all elements conform).
+- **Dictionary:** A hash-based, unordered collection storing `[Key: Value]` pairs where `Key` must conform to `Hashable`. Provides $O(1)$ average-case lookup, insertion, and deletion. Subscripting (`dict[key]`) returns an optional `Value?` (or use `dict[key, default: ...]` to avoid optionals); iterating or sorting a dictionary yields `(key: Key, value: Value)` tuples.
 - **Generics:** Allow writing flexible, reusable functions and types (`class`, `struct`, `enum`) parameterized over types (e.g., `func swapValues<T>(_ a: inout T, _ b: inout T)`), optionally restricted with **Type Constraints** like `class Keeper<Animal: Pet>`.
 
 ## 2.7. Access Control Levels (Most Permissive to Most Restrictive)
@@ -146,7 +147,7 @@
 4. **`fileprivate`**: Accessible **only within the defining `.swift` source file**.
 5. **`private`**: Accessible **only within the enclosing declaration** and extensions of that type **in the same file**.
 
-*(Swift 6 also introduces `package` access level between `public` and `internal` for targets within the same Swift package).*
+*(Swift 5.9 (SE-0386) also introduced the `package` access level between `public` and `internal` for targets within the same Swift package).*
 
 ---
 

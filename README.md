@@ -72,13 +72,13 @@ A structured iOS & Swift knowledge base maintained directly in this repository �
 | # | Chapter | Focus Areas |
 | :-: | :--- | :--- |
 | **01** | **[OOP & SOLID Principles](./iOS/01-OOP-and-SOLID.md)** | OOP pillars, protocol-based composition, Overriding vs. Overloading, SOLID |
-| **02** | **[Swift Core Concepts](./iOS/02-Swift-Core.md)** | Optionals, Struct vs. Class, 2-Phase Init, Property Wrappers, Closures, Protocols, Generics, Access Control |
+| **02** | **[Swift Core Concepts](./iOS/02-Swift-Core.md)** | Optionals, Struct vs. Class, 2-Phase Init, Property Wrappers, Closures, Protocols, Tuples, Dictionaries, Generics, Access Control |
 | **03** | **[ARC & Memory Management](./iOS/03-ARC-and-Memory-Management.md)** | ARC vs. MRC, `strong` / `weak` / `unowned`, Retain Cycles, `[weak self]` |
-| **04** | **[iOS SDK & UIKit](./iOS/04-iOS-SDK-and-UIKit.md)** | App/Scene & ViewController Lifecycles, Data Passing, Frame vs. Bounds, Auto Layout, Cell Reuse, Animation |
+| **04** | **[iOS SDK & UIKit](./iOS/04-iOS-SDK-and-UIKit.md)** | App/Scene & ViewController Lifecycles, Data Passing, Frame vs. Bounds, Auto Layout, Cell Reuse, Animation, Foundation/UIKit/SwiftUI |
 | **05** | **[Persistence & File System](./iOS/05-Persistence-and-File-System.md)** | Sandbox (`Documents`, `Library`, `tmp`), Core Data Stack, SQLite, Realm |
 | **06** | **[Concurrency & Multithreading](./iOS/06-Concurrency-GCD-Operation-AsyncAwait.md)** | GCD, `OperationQueue`, `async/await`, `TaskGroup`, `Actor` |
 | **07** | **[Architecture & Design Patterns](./iOS/07-Architecture-and-Design-Patterns.md)** | Singleton, Delegation, Observer, MVC, MVP, MVVM, VIPER & Clean Swift |
-| **08** | **[Networking, RxSwift & Testing](./iOS/08-Networking-RxSwift-Debug-UnitTest.md)** | `URLSession` & `Codable`, Keychain, RxSwift, Push Notifications, Git, LLDB & `XCTest` |
+| **08** | **[Networking, RxSwift & Testing](./iOS/08-Networking-RxSwift-Debug-UnitTest.md)** | `URLSession` & `Codable`, Keychain, RxSwift, Push Notifications, CoreLocation, Media/Camera, Git, LLDB & `XCTest` |
 | **09** | **[Practical Exercises & Algorithms](./iOS/09-Practical-Exercises-and-Algorithms.md)** | 11 Live Coding challenges, Retain Cycle & CoW puzzles, Sorting, Binary Search, Boyer-Moore, Dijkstra |
 
 #### 🧪 Interactive Companion — [Swift Playgrounds](./iOS/Playground/README.md)

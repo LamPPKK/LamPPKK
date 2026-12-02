@@ -11,6 +11,9 @@
   - **Increases (+1):** When an object is created via `init` and assigned to a strong variable/constant/property, or when an additional strong reference is assigned (another variable, property, or added to a collection).
   - **Decreases (-1):** When a strong variable/property is set to `nil`, goes out of scope, its owning object is deallocated, or the object is removed from a collection.
 
+> **Common Interview Clarification — ARC vs. Garbage Collection (GC):**
+> ARC is **compile-time and deterministic**: an object is deallocated **immediately** the moment its strong reference count hits `0`. Unlike tracing Garbage Collectors (e.g., JVM/Dart), ARC does **not** run a background heap-scanning pass or cause stop-the-world GC pauses—which is also why strong reference cycles are not automatically reclaimed by ARC.
+
 ## 3.2. Strong, Weak & Unowned References
 
 | Characteristic | `strong` (Default) | `weak` | `unowned` |
@@ -28,7 +31,7 @@
   2. **Closures strongly capturing `self`:** An object stores an `@escaping` closure (or an active network/timer callback) that calls `self.doWork()` without a capture list. -> *Fix:* Capture `[weak self]`.
 - **Understanding `[weak self]` and `guard let self = self`:**
   - `[weak self]`: Capture list instructing the closure to hold a weak reference to `self` (`self` becomes `Self?` inside the closure), allowing the object to be deallocated if dismissed before the closure completes.
-  - `guard let self = self else { return }`: Safely unwraps weak `self` into a temporary local strong reference for the closure's execution scope. This avoids writing `self?.` repeatedly, ensures `self` stays alive through the block, and lets you pass non-optional values cleanly (e.g., `Bool` properties).
+  - `guard let self = self else { return }` *(or Swift 5.7+ shorthand `guard let self else { return }`)`: Safely unwraps weak `self` into a temporary local strong reference for the closure's execution scope. This avoids writing `self?.` repeatedly, ensures `self` stays alive through the block, and lets you pass non-optional values cleanly (e.g., `Bool` properties).
 
 ---
 

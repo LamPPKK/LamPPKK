@@ -21,11 +21,11 @@ Each iOS app operates inside an isolated Sandbox environment with three main dir
   - **`UserDefaults`:** Lightweight Key-Value store for user preferences, flags, and small UI state. Never use for sensitive or large data.
   - **`Keychain`:** Hardware-encrypted system storage for passwords, Access Tokens, Refresh Tokens, and private keys. Can optionally persist across app reinstalls.
   - **`SQLite`:** Lightweight embedded Relational DBMS (RDBMS) requiring no server, stored as a single `.sqlite` file and queried via SQL.
-  - **`Core Data`:** Apple's object graph management and persistence framework (typically backed by SQLite).
+  - **`Core Data` & `SwiftData`:** `Core Data` is Apple's object graph management and persistence framework (typically backed by SQLite); `SwiftData` (iOS 17+) is Apple's modern macro-based Swift-native persistence framework (`@Model`, `@Query`) built atop Core Data's storage layer.
   - **`Realm`:** Fast, open-source cross-platform object database using a custom C++ storage engine.
 
 ## 5.3. Core Data Stack & SQL Comparison
-- **What is Core Data?** An Apple framework for managing the model layer (object graph), change tracking, undo/redo, relationships, and persistence. **Important:** Core Data is **not** a raw SQL database—it is an object-graph framework that persists objects to disk (usually SQLite).
+- **What is Core Data?** An Apple framework for managing the model layer (object graph), change tracking, undo/redo, relationships, and persistence. **Important:** Core Data is **not** a raw SQL database—it is an object-graph framework that persists objects to disk (usually SQLite). For newer Swift-only projects targeting iOS 17+, **SwiftData** wraps Core Data's persistence engine with Swift macros (`@Model`, `ModelContainer`, `ModelContext`) and seamless SwiftUI integration.
 - **Core Data Stack Components:**
   1. **`NSManagedObjectModel`:** Represents your app's data schema (`*.xcdatamodeld`), defining Entities, Attributes, and Relationships.
   2. **`NSManagedObject`:** Represents a single persisted object/record (analogous to a row in a database table), backed by `NSEntityDescription`.

@@ -36,7 +36,7 @@
       - `sceneDidDisconnect(_:)`: Called when a scene is closed/discarded.
 
 - **Lifecycle Execution Order (with `SceneDelegate`):**
-  1. **Launch:** `didFinishLaunchingWithOptions` -> `scene(_:willConnectTo:)` -> `VC1.viewDidLoad` -> `VC1.viewWillAppear` -> `sceneWillEnterForeground` -> `sceneDidBecomeActive` -> `VC1.viewDidAppear`.
+  1. **Launch:** `didFinishLaunchingWithOptions` -> `application(_:configurationForConnecting:options:)` -> `scene(_:willConnectTo:)` -> `VC1.viewDidLoad` *(triggered when `rootViewController.view` is first accessed, typically during `window.makeKeyAndVisible()`)* -> `VC1.viewWillAppear` -> `sceneWillEnterForeground` -> `sceneDidBecomeActive` -> `VC1.viewDidAppear`.
   2. **Switch to another app:** `sceneWillResignActive` -> `sceneDidEnterBackground`.
   3. **Return to app:** `sceneWillEnterForeground` -> `sceneDidBecomeActive`.
   4. **Force quit app:** `sceneWillResignActive` -> `sceneDidEnterBackground` -> `sceneDidDisconnect` -> `application(_:didDiscardSceneSessions:)` (or `applicationWillTerminate`).
@@ -68,7 +68,7 @@
 
 | Mechanism | Relationship | Characteristics & Usage |
 | :--- | :---: | :--- |
-| **Property / Initializer** | 1 - 1 (Forward) | Pass data from VC A to VC B during initialization or inside `prepare(for:sender:)`. |
+| **Property / Initializer / Segue** | 1 - 1 (Forward) | Pass data from VC A to VC B during initialization or inside `prepare(for:sender:)`. |
 | **Delegate (Protocol)** | 1 - 1 (Backward) | Send events/data back from VC B to VC A cleanly via a protocol. Always store as `weak var delegate` to avoid retain cycles. |
 | **Closure / Callback** | 1 - 1 (Backward) | Lightweight alternative to Delegation for simple 1-2 event callbacks; remember `[weak self]`. |
 | **NotificationCenter** | 1 - Many | Broadcasts notifications (`post`) to any registered observers (`addObserver`) without direct coupling. Remember to remove observers for selector-based registrations. |
@@ -106,7 +106,7 @@
   - `spacing`: Gap between adjacent arranged subviews.
 - **Custom Views:** Reusable custom `UIView` subclasses built in two main ways:
   1. **Programmatic (Code-only):** Subclass `UIView`, override `init(frame:)`, build subviews and constraints in code.
-  2. **XIB + Class:** Design layout in `.xib`, link File's Owner or root view, and load via `Bundle.main.loadNibNamed(...)` inside `init(frame:)` and `init?(coder:)`.
+  2. **XIB + Class:** Design layout in `.xib`, link File's Owner or root view, and load via `UINib` / `Bundle.main.loadNibNamed(...)`. In code-instantiated views, `init(frame:)` runs; in Storyboard/XIB-instantiated views, `init?(coder:)` runs followed by `awakeFromNib()` once outlets are connected.
 
 ## 4.5. UITableView & UICollectionView (Basics & Advanced)
 
@@ -128,7 +128,7 @@
 
 - **Advanced Techniques:**
   - **Pull to Refresh:** Attach `UIRefreshControl` to `tableView.refreshControl`.
-  - **Batch Updates (Insert / Delete / Reload):** Wrap updates inside `beginUpdates()` ... `endUpdates()` or `performBatchUpdates` (or use `DiffableDataSource` in modern iOS). Always update the backing data source array to match row counts before inserting/deleting rows to avoid `NSInternalInconsistencyException`.
+  - **Batch Updates (Insert / Delete / Reload):** Wrap updates inside `performBatchUpdates(_:completion:)` (iOS 11+; replaces the deprecated `beginUpdates()` / `endUpdates()` pair) or use `UITableViewDiffableDataSource` / `UICollectionViewDiffableDataSource` (iOS 13+). Always update the backing data source array to match row counts before inserting/deleting rows to avoid `NSInternalInconsistencyException`.
   - **Swipe to Delete:** Implement `trailingSwipeActionsConfigurationForRowAt` (or `commit editingStyle`).
   - **Multi-type Cells:** Model row types with an `enum`, register multiple identifiers, and `switch` inside `cellForRowAt`.
   - **Custom `UICollectionViewLayout`:** Subclass `UICollectionViewLayout` (or configure `FlowLayout` / `CompositionalLayout`) to customize item frames, headers, and footers.
@@ -137,12 +137,18 @@
 - **`UIView.animate`:** Animates `frame`, `bounds`, `center`, `transform` (scale, rotation, translation), `backgroundColor`, and `alpha`.
   - **Spring Animation:** `UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:...)` adds natural bounce/spring physics.
   - **`UIView.animateKeyframes`:** Chains multiple keyframe animation stages across relative time slices.
-- **Core Animation Timing Curves:**
-  - `curveEaseIn`: Starts slow, accelerates.
-  - `curveEaseOut`: Starts fast, decelerates at the end.
-  - `curveEaseInOut`: Slow start, fast middle, slow end.
-  - `curveLinear`: Constant speed throughout.
+  - **`UIView.AnimationOptions` Timing Curves:**
+    - `.curveEaseIn`: Starts slow, accelerates.
+    - `.curveEaseOut`: Starts fast, decelerates at the end.
+    - `.curveEaseInOut`: Slow start, fast middle, slow end.
+    - `.curveLinear`: Constant speed throughout.
+- **Core Animation (`CALayer`):** Lower-level animation framework (`CABasicAnimation`, `CAKeyframeAnimation`, `CATransition`) operating directly on `CALayer` properties (`cornerRadius`, `shadowOpacity`, `path`, `transform`) with `CAMediaTimingFunction` (`CAMediaTimingFunctionName`: `.easeIn`, `.easeOut`, `.easeInEaseOut`, `.linear`).
 - **Core Graphics:** 2D geometry primitives (`CGPoint`, `CGSize`, `CGRect`) and custom vector/canvas drawing inside `draw(_ rect: CGRect)`.
+
+## 4.7. Core Apple Frameworks: Foundation, UIKit & SwiftUI
+- **`Foundation`:** The core non-UI framework providing fundamental value types, collections, dates, strings, `URLSession`, `FileManager`, `JSONEncoder`/`JSONDecoder`, and `NotificationCenter`.
+- **`UIKit`:** Apple's imperative, object-oriented touch UI framework (`UIView`, `UIViewController`, Auto Layout, gesture/event handling) powering iOS and iPadOS applications.
+- **`SwiftUI`:** Apple's modern declarative UI framework (introduced in iOS 13) built around lightweight value-type `View` structs and reactive state (`@State`, `@Binding`, `@Observable`), interoperable with UIKit via `UIHostingController` and `UIViewRepresentable` / `UIViewControllerRepresentable`.
 
 ---
 

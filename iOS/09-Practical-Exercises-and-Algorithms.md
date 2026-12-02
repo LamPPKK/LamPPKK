@@ -63,6 +63,7 @@ if let result = mostFrequentString(strings: input) {
 - **Analysis & Improvement over Original Snippet:**
   - The naive approach in the original notes joined strings with `"\(pair.0),\(pair.1)"` and split on `","`, which **breaks if an input string itself contains a comma**.
   - **Better Solution:** Define a `Hashable` `StringPair` struct as the dictionary key.
+  - **Complexity & Common Variants:** Counting all ordered index pairs `(i, j)` with `i < j` takes **$O(n^2)$** time and **$O(n^2)$** space. Clarify with your interviewer whether pairs should be **order-insensitive** (normalize with `(min(a, b), max(a, b))`) or **adjacent-only** (`(strings[i], strings[i + 1])`, which runs in **$O(n)$** time).
 
 ```swift
 struct StringPair: Hashable {
@@ -132,6 +133,8 @@ print(fibonacciIterative(n: 10)) // 55
 - **Prompt:** Implement `SpecialActions.matchKeyCombo(sequence: String) -> Bool` to check (case-insensitively) whether `"QEE"` and `"ZCC"` occur the exact same number of times in `sequence`.
 
 ```swift
+import Foundation
+
 public class SpecialActions {
     public static func matchKeyCombo(sequence: String) -> Bool {
         let lowercasedSequence = sequence.lowercased()
@@ -154,6 +157,25 @@ print(SpecialActions.matchKeyCombo(sequence: "QEEAZCC")) // true (1 == 1)
 - **Interview Edge-Case Analysis:**
   1. Because `if comboQEE == comboZCC` runs first, when **both counts are `0`** (neither `"qee"` nor `"zcc"` exists in `sequence`, e.g., `"ABC"`), this implementation returns `true` (meaning the `else if comboQEE == 0 || comboZCC == 0` branch is redundant with the final `else return false`).
   2. Always clarify with your interviewer whether zero occurrences of both combos should return `true` (`return comboQEE == comboZCC`) or `false` (`guard comboQEE > 0 && comboZCC > 0 else { return false }`).
+
+- **Cleaned-Up Implementation:**
+
+```swift
+import Foundation
+
+public enum CleanSpecialActions {
+    public static func matchKeyCombo(sequence: String, requireAtLeastOne: Bool = false) -> Bool {
+        let lowercasedSequence = sequence.lowercased()
+        let comboQEE = lowercasedSequence.components(separatedBy: "qee").count - 1
+        let comboZCC = lowercasedSequence.components(separatedBy: "zcc").count - 1
+
+        if requireAtLeastOne && (comboQEE == 0 || comboZCC == 0) {
+            return false
+        }
+        return comboQEE == comboZCC
+    }
+}
+```
 
 ---
 
@@ -220,6 +242,8 @@ let secondTry = try? egg.hatch()  // Throws AlreadyHatchedError.alreadyHatched -
 - **Transcribed Code:**
 
 ```swift
+import Foundation
+
 class A {
     var b = B()
 
@@ -256,6 +280,8 @@ class B {
 - **Fixed Code (Using `[weak self]`):**
 
 ```swift
+import Foundation
+
 class A {
     var b = B()
 
@@ -361,7 +387,8 @@ let x = d.sorted { $0.1 < $1.1 }.map { $0.0 }
 *(Also note Heap Sort $O(n \log n)$ and Timsort—a hybrid of Merge Sort and Insertion Sort used by Swift's `.sort()`).*
 
 ```swift
-// Quick Sort in Swift
+// Quick Sort in Swift (functional style; allocates O(n) auxiliary arrays per partition level,
+// whereas in-place Lomuto/Hoare quicksort uses O(log n) stack space)
 func quickSort(_ array: [Int]) -> [Int] {
     guard array.count > 1 else { return array }
     let pivot = array[array.count / 2]
@@ -491,6 +518,11 @@ Choose the algorithm based on graph properties:
 func dijkstra(graph: [String: [(node: String, weight: Int)]], start: String) -> [String: Int] {
     var distances: [String: Int] = [start: 0]
     var unvisited = Set(graph.keys)
+    for edges in graph.values {
+        for edge in edges {
+            unvisited.insert(edge.node)
+        }
+    }
 
     while !unvisited.isEmpty {
         guard let current = unvisited.min(by: {
@@ -511,10 +543,10 @@ func dijkstra(graph: [String: [(node: String, weight: Int)]], start: String) -> 
     return distances
 }
 
-let roadMap: [String: [(String, Int)]] = [
-    "A": [("B", 4), ("C", 2)],
-    "B": [("C", 5), ("D", 10)],
-    "C": [("B", 1), ("D", 8)],
+let roadMap: [String: [(node: String, weight: Int)]] = [
+    "A": [(node: "B", weight: 4), (node: "C", weight: 2)],
+    "B": [(node: "C", weight: 5), (node: "D", weight: 10)],
+    "C": [(node: "B", weight: 1), (node: "D", weight: 8)],
     "D": []
 ]
 print(dijkstra(graph: roadMap, start: "A"))
