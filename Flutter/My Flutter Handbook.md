@@ -44,3 +44,16 @@
   - 6.3. Testing Strategies (Unit, Widget, Integration + TDD, BDD, A/B Testing)
   - 6.4. Package Management (`pubspec.yaml` / `pubspec.lock`) & Store Publishing
   - 6.5. Performance Profiling & Optimization (DevTools, UI/Raster Threads)
+
+### Part III: Practical UI Exercise
+
+- **Screen Cloning Challenge:** Pick an existing production app on your phone, randomly choose at least **2 screens**, and recreate their layout, responsive behavior, scrolling, and interactions in Flutter.
+
+---
+
+## Original Reference Links
+
+- [StatelessWidget vs. StatefulWidget (Viblo)](https://viblo.asia/p/statefulwidget-va-statelesswidget-trong-flutter-bWrZn6aQZxw)
+- [Flutter Lifecycle & Key Notes (Viblo)](https://viblo.asia/p/flutter-doi-dieu-can-ghi-nho-RQqKLN6zl7z)
+- [Flutter Widgets Catalog (GitBook)](https://flutteropen.gitbook.io/flutter-widgets/)
+- [Keys in Flutter (Viblo)](https://viblo.asia/p/hoc-flutter-tu-co-ban-den-nang-cao-phan-6-key-la-gi-co-mo-khoa-trai-tim-nang-duoc-khong-ORNZqk4q50n)
