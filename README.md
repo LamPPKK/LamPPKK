@@ -59,11 +59,15 @@ Building open-source software across **Browser Engines**, **Apple & Mobile Platf
 
 ---
 
-## 📘 Engineering Notes — [My iOS Handbook](./iOS/My%20iOS%20Handbook.md)
+## 📘 Engineering Notes
+
+Structured mobile engineering & interview handbooks maintained directly in this repository:
+
+### 🍎 [My iOS Handbook](./iOS/My%20iOS%20Handbook.md)
 
 A structured iOS & Swift knowledge base maintained directly in this repository — pairing **modular Markdown reference guides** with **runnable Swift 6 playgrounds**:
 
-### 📖 Handbook Chapters (Interview & Architecture Reference)
+#### 📖 Handbook Chapters (Interview & Architecture Reference)
 
 | # | Chapter | Focus Areas |
 | :-: | :--- | :--- |
@@ -77,7 +81,7 @@ A structured iOS & Swift knowledge base maintained directly in this repository �
 | **08** | **[Networking, RxSwift & Testing](./iOS/08-Networking-RxSwift-Debug-UnitTest.md)** | `URLSession` & `Codable`, Keychain, RxSwift, Push Notifications, Git, LLDB & `XCTest` |
 | **09** | **[Practical Exercises & Algorithms](./iOS/09-Practical-Exercises-and-Algorithms.md)** | 11 Live Coding challenges, Retain Cycle & CoW puzzles, Sorting, Binary Search, Boyer-Moore, Dijkstra |
 
-### 🧪 Interactive Companion — [Swift Playgrounds](./iOS/Playground/README.md)
+#### 🧪 Interactive Companion — [Swift Playgrounds](./iOS/Playground/README.md)
 
 43 standalone Swift 6 `.playground` packages (runnable in Xcode or via `swift Contents.swift`) organized into two complementary tracks:
 
@@ -85,6 +89,19 @@ A structured iOS & Swift knowledge base maintained directly in this repository �
 | :--- | :--- | :--- |
 | **Guided Curriculum** | **[`01_Curriculum/`](./iOS/Playground/01_Curriculum)** | 21 step-by-step lessons with inline exercises and 3 capstone challenges |
 | **Topic Reference & Practice** | **[`02_Examples/`](./iOS/Playground/02_Examples)** | 22 focused single-topic playgrounds (syntax, patterns, algorithms, and SMS parsing) |
+
+### 💙 [My Flutter Handbook](./Flutter/My%20Flutter%20Handbook.md)
+
+A concise Flutter & Dart 3+ interview reference covering language fundamentals, OOP comparisons, asynchronous concurrency, widget internals, state management, and production engineering:
+
+| # | Chapter | Focus Areas |
+| :-: | :--- | :--- |
+| **01** | **[Dart Core & Sound Null Safety](./Flutter/01-Dart-Core-and-Null-Safety.md)** | JIT vs. AOT compilation, `var` / `dynamic` / `final` / `const`, Null Safety (`?`, `?.`, `!`, `??`, `late`) |
+| **02** | **[Dart OOP & Java Comparison](./Flutter/02-Dart-OOP-and-Java-Comparison.md)** | OOP pillars, `abstract class`, Dart 3 class modifiers, Mixins (`mixin on`), `factory` constructors, Java vs. Dart OOP |
+| **03** | **[Async, Streams, Event Loop & Isolates](./Flutter/03-Async-Streams-EventLoop-and-Isolates.md)** | Microtask vs. Event Queue, `async`/`async*`, `await` vs. `.then()`, `Future` vs. `Stream`, Broadcast Streams, `Isolate.run` |
+| **04** | **[Flutter Widgets, Lifecycle & Trees](./Flutter/04-Flutter-Widgets-Lifecycle-and-Trees.md)** | `StatelessWidget` vs. `StatefulWidget`, State Lifecycle, Three Trees (`Widget`/`Element`/`RenderObject`), Keys, Animations & `CustomPaint` |
+| **05** | **[State Management & Navigation](./Flutter/05-State-Management-and-Navigation.md)** | Ephemeral vs. App State, `BLoC` vs. `Cubit`, `BlocConsumer`, Navigator 1.0 vs. Navigator 2.0 (`Router` & `go_router`) |
+| **06** | **[Networking, Native Integration, Testing & Profiling](./Flutter/06-Networking-Native-Testing-and-Profiling.md)** | `http` vs. `dio`, Android/iOS permissions, Platform Channels / `Pigeon` / `dart:ffi`, TDD/BDD/A-B Testing, Publishing & DevTools Profiling |
 
 ---
 
